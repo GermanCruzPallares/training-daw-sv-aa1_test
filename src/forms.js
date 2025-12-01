@@ -17,73 +17,77 @@ const handleFillCountry = _.debounce((ev) => {
   }
 }, 300);
 
-//
 function validateName(event) {
   const name = event.target.value;
-  if (name.length >= 8) {
+  let validate;
+
+  if (name != null && name.length >= 3) {
+    validate = true;
+  }
+  if (validate == true) {
     showElementWithClassName(event.target, "valid-feedback");
     hideElementWithClassName(event.target, "invalid-feedback");
   } else {
     showElementWithClassName(event.target, "invalid-feedback");
     hideElementWithClassName(event.target, "valid-feedback");
   }
+
   console.log("validate name: " + name);
   return false;
 }
 
 function validatePassword(event) {
   const password = event.target.value;
+  let validateMin;
+  let validateMax;
+  let validatenumber;
+
   let minusculas = "qwertyuiopasdfghjklñzxcvbnm";
   let mayusculas = "QWERTYUIOPASDFGHJKLÑZXCVBNM";
-  let number = "12345678910";
-
-  if (password.length >= 8) {
-    for (let i = 0; i < password.length; i++) {
-      for (let a = 0; a < minusculas.length; a++) {
-        let may = minusculas[a];
-        if (may == password[i]) {
-          showElementWithClassName(event.target, "valid-feedback");
-          hideElementWithClassName(event.target, "invalid-feedback");
-        } else {
-          showElementWithClassName(event.target, "invalid-feedback");
-          hideElementWithClassName(event.target, "valid-feedback");
-        }
-      }
-      for (let s = 0; s < mayusculas.length; s++) {
-        let min = mayusculas[s];
-        if (min == password[i]) {
-          showElementWithClassName(event.target, "valid-feedback");
-          hideElementWithClassName(event.target, "invalid-feedback");
-        } else {
-          showElementWithClassName(event.target, "invalid-feedback");
-          hideElementWithClassName(event.target, "valid-feedback");
-        }
-      }
-      for (let c = 0; c < number.length; c++) {
-        let num = number[c];
-        if (num == password[i]) {
-          showElementWithClassName(event.target, "valid-feedback");
-          hideElementWithClassName(event.target, "invalid-feedback");
-        } else {
-          showElementWithClassName(event.target, "invalid-feedback");
-          hideElementWithClassName(event.target, "valid-feedback");
-        }
-      }
-    }
+  let number = "0123456789";
+  for (let i = 0; i < password.length; i++) {
+    if (minusculas.includes(password[i])) validateMin = true;
+    if (mayusculas.includes(password[i])) validateMax = true;
+    if (number.includes(password[i])) validatenumber = true;
   }
-  console.log("validate name: " + password);
-  return false;
-}
-
-function validateEmail(event) {
-  const email = event.target.value;
-  if (email.length >= 3 && email.includes("@")) {
+  if (validateMin == true && validateMax == true && validatenumber == true) {
     showElementWithClassName(event.target, "valid-feedback");
     hideElementWithClassName(event.target, "invalid-feedback");
   } else {
     showElementWithClassName(event.target, "invalid-feedback");
     hideElementWithClassName(event.target, "valid-feedback");
   }
+
+  console.log("validate name: " + password);
+  return false;
+}
+
+function validateEmail(event) {
+  const email = event.target.value;
+  let validateCorreo;
+  let validateArroba;
+  let validateContent;
+
+  if (email.length >= 0 && email.includes("@")) {
+    validateCorreo = true;
+    validateArroba = true;
+    let arrobamail = email.split("@");
+    if (arrobamail[0] !== null && arrobamail[1] !== null)
+      validateContent = true;
+  }
+
+  if (
+    validateCorreo == true &&
+    validateArroba == true &&
+    validateContent == true
+  ) {
+    showElementWithClassName(event.target, "valid-feedback");
+    hideElementWithClassName(event.target, "invalid-feedback");
+  } else {
+    showElementWithClassName(event.target, "invalid-feedback");
+    hideElementWithClassName(event.target, "valid-feedback");
+  }
+
   console.log("validate email: " + email);
   return false;
 }
